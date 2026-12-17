@@ -22,9 +22,19 @@ const mlsShots = [
   "1784873327711_204081392183455525_6380856099934285181_d33e0dfcd607c71346db91cad6b04398.jpg",
 ].map((file) => `/assets/shots/mls/${file}`);
 
-const qcdcShots = ["9.png", "10.png", "11.png", "12.png", "13.png"].map(
+const qcdcShots = ["9.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg"].map(
   (file) => `/assets/shots/qcdc/${file}`,
 );
+
+const dieuTraShots = [
+  "01-hero.png",
+  "02-device-bottom.png",
+  "06-two-devices.png",
+  "04-device-bottom.png",
+  "03-device-top.png",
+  "05-device-top.png",
+  "07-no-device.png",
+].map((file) => `/assets/shots/dieu-tra/${file}`);
 
 export const profile = {
   name: "Phạm Trọng Hải",
@@ -207,16 +217,28 @@ export const projects: Project[] = [
   {
     slug: "dieu-tra",
     name: "Điều tra ngoại nghiệp",
-    tagline: "Thu thập thực địa",
-    oneLiner: "Ứng dụng hỗ trợ thu thập và đồng bộ dữ liệu thực địa.",
-    summary: "Phát triển ứng dụng hỗ trợ thu thập và đồng bộ dữ liệu khi làm việc ngoài thực địa.",
-    detail: "Hệ thống điều tra ngoại nghiệp hỗ trợ thu thập dữ liệu tại hiện trường và đồng bộ về hệ thống nghiệp vụ.",
-    highlights: ["Thu thập dữ liệu thực địa.", "Đồng bộ dữ liệu về hệ thống."],
-    stack: [],
-    links: {},
-    image: "",
-    featured: false,
+    tagline: "SamField",
+    oneLiner:
+      "Thu thập đối tượng điều tra trên bản đồ, đính kèm ảnh/video và đồng bộ khi có mạng.",
+    summary:
+      "Ứng dụng thực địa SamField (Điều tra ngoại nghiệp): vẽ điểm–đường–vùng trên bản đồ, nhập thuộc tính (kể cả bằng giọng nói), tải dự án và bản đồ nền offline, lưu trên máy rồi đồng bộ lên máy chủ đơn vị vận hành.",
+    detail:
+      "SamField (Điều tra ngoại nghiệp) thu thập đối tượng điều tra ngoài thực địa: định vị trên bản đồ, vẽ điểm–đường–vùng, nhập thuộc tính (kể cả bằng giọng nói), đính kèm ảnh và video, tải dự án cùng bản đồ nền để làm việc offline, lưu trên máy và đồng bộ lên máy chủ của đơn vị vận hành khi có mạng.\n\nTài khoản dùng thử không đẩy dữ liệu lên máy chủ.",
+    highlights: [
+      "Định vị trên bản đồ, vẽ đối tượng hiện trường và quản lý lớp / bản đồ nền offline.",
+      "Đính kèm ảnh, video; nhập thuộc tính bằng giọng nói; tải dự án làm việc không mạng.",
+      "Lưu trên máy, đồng bộ khi có mạng. Chính sách quyền riêng tư công khai.",
+    ],
+    stack: ["Flutter", "MapLibre", "Drift"],
+    links: {
+      docs: "/privacy/dieu-tra",
+    },
+    image: dieuTraShots[0],
+    gallery: dieuTraShots,
+    fit: "content",
+    featured: true,
     year: "",
+    active: true,
   },
   {
     slug: "quy-chu",
@@ -310,7 +332,7 @@ export const projects: Project[] = [
 
 export const WEB_PROJECTS: string[] = [];
 
-export const FEATURED_ORDER = ["cham-cong", "mo-liet-si", "quy-chu"];
+export const FEATURED_ORDER = ["cham-cong", "mo-liet-si", "quy-chu", "dieu-tra"];
 
 export const research = {
   title: "Trắc địa và Bản đồ",
@@ -346,9 +368,7 @@ export const skills: { group: string; items: string[] }[] = [
   {
     group: "GIS",
     items: [
-      "Cesium",
       "MapLibre GL JS",
-      "Mars3D (3D Tiles)",
       "QGIS",
       "ArcGIS",
       "PostGIS",

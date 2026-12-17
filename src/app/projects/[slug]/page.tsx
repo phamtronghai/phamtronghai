@@ -5,8 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
 import { Reveal } from "@/components/ui/reveal";
-import { Parallax } from "@/components/motion/parallax";
-import { ProjectWindow } from "@/components/ui/project-window";
+import { ProjectGallery } from "@/components/ui/project-gallery";
 import { RichText } from "@/components/ui/rich-text";
 import { ProjectSignals, ActivePill } from "@/components/ui/project-signals";
 import { GithubIcon, OrcidIcon } from "@/components/ui/icons";
@@ -86,7 +85,15 @@ export default async function ProjectDetail({ params }: Props) {
         </p>
 
         <div className="mt-7 flex items-center gap-6 font-mono text-sm">
-          {p.links.live && (
+          {p.links.live?.startsWith("/") ? (
+            <Link
+              href={p.links.live}
+              className="group inline-flex items-center gap-1.5 text-ember transition-colors hover:text-ember-bright"
+            >
+              Mở trình xem 3D
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          ) : p.links.live ? (
             <a
               href={p.links.live}
               target="_blank"
@@ -96,7 +103,7 @@ export default async function ProjectDetail({ params }: Props) {
               Trực tuyến
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-          )}
+          ) : null}
           {p.links.repo && (
             <a
               href={p.links.repo}
@@ -128,29 +135,18 @@ export default async function ProjectDetail({ params }: Props) {
       <Container className="mt-14">
         <div className="mx-auto max-w-[980px]">
           <Reveal>
-            <Parallax speed={0.96}>
-              <ProjectWindow
-                src={p.image}
-                alt={`${p.name} screenshot`}
-                url={
-                  ["ats-screener", "axelot", "netdash"].includes(p.slug)
-                    ? p.links.live
-                    : undefined
-                }
-                objectPosition={p.slug === "knifethrow" ? "object-center" : undefined}
-                glow
-                priority
-                fit={p.fit}
-              />
-            </Parallax>
+            <ProjectGallery
+              name={p.name}
+              slides={p.gallery?.length ? p.gallery : p.image ? [p.image] : []}
+              fit={p.fit}
+              url={
+                ["ats-screener", "axelot", "netdash"].includes(p.slug)
+                  ? p.links.live
+                  : undefined
+              }
+              objectPosition={p.slug === "knifethrow" ? "object-center" : undefined}
+            />
           </Reveal>
-          {p.gallery && p.gallery.length > 1 && (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {p.gallery.slice(1).map((src) => (
-                <ProjectWindow key={src} src={src} alt={`${p.name}`} fit={p.fit} />
-              ))}
-            </div>
-          )}
         </div>
       </Container>
 

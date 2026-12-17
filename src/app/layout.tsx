@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Hanken_Grotesk } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 // import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/providers";
@@ -8,24 +9,7 @@ import { Footer } from "@/components/layout/footer";
 import { profile, resolveSiteUrl } from "@/content/site";
 import "./globals.css";
 
-// geist for display + mono, hanken for body warmth
-const display = Geist({
-  variable: "--font-display-src",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  variable: "--font-mono-src",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const body = Hanken_Grotesk({
-  variable: "--font-body-src",
-  subsets: ["latin"],
-  display: "swap",
-});
+// local geist package — no Google Fonts fetch on first compile
 
 const siteUrl = resolveSiteUrl();
 const description = profile.intro;
@@ -112,7 +96,7 @@ export default function RootLayout({
     <html
       lang="vi"
       style={{ backgroundColor: "#0b0d0f" }}
-      className={`${display.variable} ${mono.variable} ${body.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body className="min-h-dvh font-body antialiased">
         <a href="#main-content" className="skip-link">

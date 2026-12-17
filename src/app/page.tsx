@@ -49,6 +49,7 @@ export default function Home() {
                     alt={`${p.name} screenshot`}
                     url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                     fit={p.fit}
+                    size="card"
                   />
                   <div className="mt-5 flex items-baseline justify-between gap-4">
                     <h3 className="font-display text-xl font-semibold text-bone transition-colors group-hover:text-ember">

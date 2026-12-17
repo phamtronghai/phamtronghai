@@ -58,6 +58,7 @@ export function CommandPalette() {
       { id: "policy-attendance", group: "Đi tới", label: "Chính sách AttendanceByFace", keywords: "privacy cham cong", run: () => go("/privacy/attendance") },
       { id: "policy-mls", group: "Đi tới", label: "Chính sách Mộ liệt sĩ", keywords: "privacy liet si", run: () => go("/privacy/mo-liet-si") },
       { id: "policy-qcdc", group: "Đi tới", label: "Chính sách Quy chủ địa chính", keywords: "privacy dia chinh quy chu", run: () => go("/privacy/quy-chu") },
+      { id: "policy-dieu-tra", group: "Đi tới", label: "Chính sách Điều tra ngoại nghiệp", keywords: "privacy samfield dieu tra", run: () => go("/privacy/dieu-tra") },
     ];
     const projectCmds: Cmd[] = projects.map((p) => ({
       id: `project-${p.slug}`,

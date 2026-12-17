@@ -266,6 +266,8 @@ export default function AttendancePolicyPage() {
           Chính sách ứng dụng còn lại: <Link href="/privacy/mo-liet-si">Mộ liệt sĩ</Link>
           {" · "}
           <Link href="/privacy/quy-chu">Quy chủ địa chính</Link>
+          {" · "}
+          <Link href="/privacy/dieu-tra">Điều tra ngoại nghiệp</Link>
         </p>
       </PolicySection>
     </PolicyLayout>

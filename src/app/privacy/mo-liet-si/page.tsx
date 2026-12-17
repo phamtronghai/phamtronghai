@@ -325,6 +325,8 @@ export default function MoLietSiPolicyPage() {
           Chính sách ứng dụng còn lại: <Link href="/privacy/attendance">AttendanceByFace</Link>
           {" · "}
           <Link href="/privacy/quy-chu">Quy chủ địa chính</Link>
+          {" · "}
+          <Link href="/privacy/dieu-tra">Điều tra ngoại nghiệp</Link>
         </p>
       </PolicySection>
     </PolicyLayout>

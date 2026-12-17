@@ -265,6 +265,8 @@ export default function QuyChuPolicyPage() {
           Chính sách ứng dụng còn lại: <Link href="/privacy/attendance">AttendanceByFace</Link>
           {" · "}
           <Link href="/privacy/mo-liet-si">Mộ liệt sĩ</Link>
+          {" · "}
+          <Link href="/privacy/dieu-tra">Điều tra ngoại nghiệp</Link>
         </p>
       </PolicySection>
     </PolicyLayout>

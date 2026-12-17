@@ -44,7 +44,10 @@ export default function ProjectsPage() {
         {featured.map((p, i) => (
           <Reveal key={p.slug}>
             <article className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-              <Parallax speed={0.95} className={cn(i % 2 === 1 && "lg:order-2")}>
+              <Parallax
+                speed={0.95}
+                className={cn("order-2", i % 2 === 1 ? "lg:order-2" : "lg:order-1")}
+              >
                 <Link
                   href={`/projects/${p.slug}`}
                   aria-label={`${p.name} case study`}
@@ -56,11 +59,12 @@ export default function ProjectsPage() {
                     url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                     glow
                     fit={p.fit}
+                    size="feature"
                   />
                 </Link>
               </Parallax>
 
-              <div className={cn(i % 2 === 1 && "lg:order-1")}>
+              <div className={cn("order-1", i % 2 === 1 ? "lg:order-1" : "lg:order-2")}>
                 <div className="flex items-center gap-3 font-mono text-xs">
                   <span className="text-ember tabular-nums">
                     {String(i + 1).padStart(2, "0")}
@@ -161,6 +165,7 @@ export default function ProjectsPage() {
                   url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                   objectPosition={p.slug === "knifethrow" ? "object-center" : undefined}
                   fit={p.fit}
+                  size="card"
                 />
                 <div className="mt-5 flex items-baseline justify-between gap-4">
                   <h3 className="font-display text-lg font-semibold text-bone transition-colors group-hover:text-ember">
