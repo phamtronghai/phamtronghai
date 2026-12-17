@@ -27,13 +27,13 @@ const qcdcShots = ["9.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg"].map(
 );
 
 const dieuTraShots = [
-  "01-hero.png",
-  "02-device-bottom.png",
-  "06-two-devices.png",
-  "04-device-bottom.png",
-  "03-device-top.png",
-  "05-device-top.png",
-  "07-no-device.png",
+  "01-hero.jpg",
+  "02-device-bottom.jpg",
+  "06-two-devices.jpg",
+  "04-device-bottom.jpg",
+  "03-device-top.jpg",
+  "05-device-top.jpg",
+  "07-no-device.jpg",
 ].map((file) => `/assets/shots/dieu-tra/${file}`);
 
 export const profile = {
